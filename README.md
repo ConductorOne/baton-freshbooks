@@ -6,7 +6,7 @@
 This connector allows you to interact with the platform and to view the list of users and the permissions that each one has. However, the modification of the permits isn't available, since the platform does not allow modifications of this type to be made from the API.
 FreshBooks uses OAuth 2.0 with the Authorization Code grant type.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more the project in general.
 
 You can run this connector in the following modes:
 1. As a managed integration in ConductorOne, which performs the OAuth 2.0 authorization-code flow for you and supplies the connector with a managed token source (the `--oauth2` configuration).
@@ -27,13 +27,12 @@ baton resources
 
 ```
 docker run --rm -v $(pwd):/out -e BATON_DOMAIN_URL=domain_url -e BATON_API_KEY=apiKey -e BATON_USERNAME=username public.ecr.aws/conductorone/baton-freshbooks:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-freshbooks/cmd/baton-freshbooks@main
 
 baton-freshbooks
